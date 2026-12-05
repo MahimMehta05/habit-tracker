@@ -23,7 +23,8 @@ This is a separate desktop app. It works without a browser, Python, or an intern
 
 - Add your own daily habits, such as reading, stretching, or taking a walk.
 - Check habits off when you complete them.
-- See your daily progress, current streaks, and weekly check-ins.
+- Scroll through a long habit list and see current streaks.
+- Switch between weekly, monthly, and yearly progress charts.
 - Use the app on a computer or phone in a web browser.
 - Install it from the live website as an app in supported browsers.
 
@@ -40,7 +41,7 @@ Open the live app in Microsoft Edge or Google Chrome. Select **Install app** if 
 
 ## Your data
 
-The web app saves habits in the browser on the device where you use it. The Windows desktop app saves its own habit list on this PC. Neither version syncs data between people or devices. To try the web project's local files, open `index.html` in Edge or Chrome. Install the web app from the live app link above.
+The web app saves habits in the browser on the device where you use it. The Windows desktop app saves its own habit list on this PC, in your local Windows app data folder. The desktop app and web app have separate lists; neither syncs data between people or devices. The Windows app's habit checks and weekly, monthly, and yearly charts work offline.
 
 ## Built with
 
