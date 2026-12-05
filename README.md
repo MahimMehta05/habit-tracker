@@ -8,6 +8,15 @@
 
 **Downloaded the ZIP?** Extract it and double-click `Open Daymark.html` to launch the live app in your browser. The `README.md` file is project information; it does not run the app. Internet access is needed for the live version.
 
+## Windows desktop app
+
+[**Download Daymark for Windows (.zip)**](Daymark-Windows.zip)
+
+1. Download and extract the ZIP.
+2. Open the extracted folder and double-click `Daymark.exe`.
+
+This is a separate desktop app. It works without a browser, Python, or an internet connection.
+
 ![Daymark sunrise logo](icons/daymark-192.png)
 
 ## What you can do
@@ -31,8 +40,8 @@ Open the live app in Microsoft Edge or Google Chrome. Select **Install app** if 
 
 ## Your data
 
-Daymark saves habits in the browser on the device where you use it. Each person has their own habit list; the app does not sync lists between people or devices. To try the local project files instead of the live app, open `index.html` in Edge or Chrome. Install Daymark from the live app link above.
+The web app saves habits in the browser on the device where you use it. The Windows desktop app saves its own habit list on this PC. Neither version syncs data between people or devices. To try the web project's local files, open `index.html` in Edge or Chrome. Install the web app from the live app link above.
 
 ## Built with
 
-Daymark uses HTML, CSS, and JavaScript. It has a web app manifest and a service worker so supported browsers can install it and cache the app files for offline use after the first visit.
+The web app uses HTML, CSS, and JavaScript, with a web app manifest and service worker for supported browsers. The Windows desktop app is a standalone native window built with Python's Tkinter GUI toolkit.
