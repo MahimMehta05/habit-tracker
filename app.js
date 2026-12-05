@@ -2,6 +2,7 @@ const STORAGE_KEY = 'daymark-habits-v1';
 const TONES = ['sage', 'peach', 'blue', 'lilac'];
 const MARKS = ['✳', '◒', '⌁', '✦'];
 const CIRCUMFERENCE = 2 * Math.PI * 45;
+let selectedPeriod = 'week';
 
 const listElement = document.querySelector('#habit-list');
 const formElement = document.querySelector('#habit-form');
@@ -126,21 +127,63 @@ function renderProgress(today) {
   document.querySelector('#progress-caption').textContent = caption;
 }
 
-function renderWeek() {
-  const today = new Date();
-  const days = Array.from({ length: 7 }, (_, index) => shiftDate(today, index - 6));
-  const checkIns = days.map((day) => habits.reduce((sum, habit) => sum + Number(habit.completions.includes(dateKey(day))), 0));
-  const max = Math.max(habits.length, 1);
-  document.querySelector('#week-chart').innerHTML = days.map((day, index) => {
-    const isToday = index === 6;
-    const percent = checkIns[index] === 0 ? 5 : Math.max(12, (checkIns[index] / max) * 100);
-    const weekday = new Intl.DateTimeFormat(undefined, { weekday: 'short' }).format(day);
-    return `<div class="day-column${isToday ? ' is-today' : ''}" title="${checkIns[index]} of ${habits.length} habits checked in">
-      <div class="day-bar-wrap"><span class="day-bar" style="height:${percent}%"></span></div>
-      <span class="day-label">${escapeHtml(weekday.slice(0, 1))}</span>
+function periodData(today) {
+  if (selectedPeriod === 'week' || selectedPeriod === 'month') {
+    const length = selectedPeriod === 'week' ? 7 : 30;
+    const days = Array.from({ length }, (_, index) => shiftDate(today, index - length + 1));
+    const values = days.map((day) => habits.reduce((sum, habit) => sum + Number(habit.completions.includes(dateKey(day))), 0));
+    const labels = days.map((day, index) => {
+      if (selectedPeriod === 'week') return new Intl.DateTimeFormat(undefined, { weekday: 'short' }).format(day).slice(0, 1);
+      return index % 5 === 0 || index === days.length - 1 ? String(day.getDate()) : '';
+    });
+    return { title: selectedPeriod === 'week' ? 'Weekly overview' : 'Monthly overview', range: selectedPeriod === 'week' ? 'Last 7 days' : 'Last 30 days', values, labels, expectedDays: length, activeDays: values.filter((value) => value > 0).length };
+  }
+
+  const values = [];
+  const labels = [];
+  for (let month = 1; month <= 12; month += 1) {
+    const prefix = `${today.getFullYear()}-${String(month).padStart(2, '0')}-`;
+    values.push(habits.reduce((sum, habit) => sum + habit.completions.filter((day) => day.startsWith(prefix)).length, 0));
+    labels.push(month % 2 === 1 || month === 12 ? new Intl.DateTimeFormat(undefined, { month: 'short' }).format(new Date(today.getFullYear(), month - 1, 1)) : '');
+  }
+  const expectedDays = (Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) - Date.UTC(today.getFullYear(), 0, 1)) / 86400000 + 1;
+  return { title: 'Yearly overview', range: `${today.getFullYear()} so far`, values, labels, expectedDays, activeDays: values.filter((value) => value > 0).length };
+}
+
+function renderAnalytics(today) {
+  const chart = document.querySelector('#week-chart');
+  const data = periodData(today);
+  const total = data.values.reduce((sum, value) => sum + value, 0);
+  const possible = habits.length * data.expectedDays;
+  const rate = possible ? Math.round((total / possible) * 100) : 0;
+  const max = Math.max(habits.length, ...data.values, 1);
+  const todayIndex = selectedPeriod === 'year' ? today.getMonth() : data.values.length - 1;
+
+  document.querySelector('#week-title').textContent = data.title;
+  document.querySelector('#range-label').textContent = data.range;
+  document.querySelector('#week-total').textContent = String(total);
+  document.querySelector('#week-summary-text').textContent = selectedPeriod === 'year'
+    ? `${data.activeDays} of 12 months active`
+    : `${data.activeDays} of ${data.expectedDays} days active`;
+  document.querySelector('#week-rate').textContent = `${rate}% complete`;
+  chart.dataset.period = selectedPeriod;
+  chart.style.setProperty('--bar-count', String(data.values.length));
+  chart.setAttribute('aria-label', `${data.title}: ${total} habit check-ins, ${rate}% of planned habit days`);
+  chart.innerHTML = data.values.map((value, index) => {
+    const height = value === 0 ? 4 : Math.max(12, (value / max) * 100);
+    const label = data.labels[index];
+    const isToday = index === todayIndex;
+    const unit = selectedPeriod === 'year' ? 'check-ins' : 'habits';
+    return `<div class="day-column${isToday ? ' is-today' : ''}" title="${value} ${unit}${value === 1 ? '' : 's'}${isToday && selectedPeriod !== 'year' ? ' · today' : ''}">
+      <div class="day-bar-wrap"><span class="day-bar" style="height:${height}%"></span></div>
+      <span class="day-label">${escapeHtml(label)}</span>
     </div>`;
   }).join('');
-  document.querySelector('#week-total').textContent = String(checkIns.reduce((sum, count) => sum + count, 0));
+  document.querySelectorAll('.period-tab').forEach((button) => {
+    const active = button.dataset.period === selectedPeriod;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
 }
 
 function render() {
@@ -151,8 +194,15 @@ function render() {
   }).format(now);
   renderHabits(today);
   renderProgress(today);
-  renderWeek();
+  renderAnalytics(now);
 }
+
+document.querySelector('#period-tabs').addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-period]');
+  if (!button) return;
+  selectedPeriod = button.dataset.period;
+  renderAnalytics(new Date());
+});
 
 addToggle.addEventListener('click', () => {
   const willOpen = formElement.hidden;

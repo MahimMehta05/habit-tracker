@@ -75,9 +75,15 @@
 
           <aside class="side-column">
             <section class="week-card" aria-labelledby="week-title">
-              <div class="week-card-heading"><div><p class="eyebrow">STEADY STEPS</p><h2 id="week-title">This week</h2></div><span class="week-flower" aria-hidden="true">✿</span></div>
-              <div class="week-chart" id="week-chart" aria-label="Habit check-ins over the last seven days"></div>
-              <div class="week-summary"><strong id="week-total">0</strong><span>check-ins this week</span></div>
+              <div class="week-card-heading"><div><p class="eyebrow">PROGRESS OVER TIME</p><h2 id="week-title">Weekly overview</h2></div><span class="week-flower" aria-hidden="true">✿</span></div>
+              <div class="period-tabs" id="period-tabs" role="group" aria-label="Choose progress range">
+                <button class="period-tab is-active" type="button" data-period="week" aria-pressed="true">Week</button>
+                <button class="period-tab" type="button" data-period="month" aria-pressed="false">Month</button>
+                <button class="period-tab" type="button" data-period="year" aria-pressed="false">Year</button>
+              </div>
+              <div class="analytics-heading"><span id="range-label">Last 7 days</span><span><strong id="week-total">0</strong> check-ins</span></div>
+              <div class="week-chart" id="week-chart" data-period="week" role="img" aria-label="Habit check-ins over the last seven days"></div>
+              <div class="week-summary"><span id="week-summary-text">0 of 7 days active</span><span id="week-rate">0% complete</span></div>
             </section>
 
             <section class="tip-card">
