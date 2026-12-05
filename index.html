@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f7f6f1">
     <title>Daymark — your habit tracker</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icons/daymark-192.png" type="image/png">
+    <link rel="apple-touch-icon" href="./icons/daymark-192.png">
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
   </head>
@@ -17,7 +20,10 @@
           </span>
           <span>daymark<span class="brand-period">.</span></span>
         </a>
-        <div class="topbar-note"><span class="status-dot"></span> Your progress, at your pace</div>
+        <div class="topbar-actions">
+          <div class="topbar-note"><span class="status-dot"></span> Your progress, at your pace</div>
+          <button class="install-button" id="install-button" type="button" hidden>Install app</button>
+        </div>
       </header>
 
       <main id="top">

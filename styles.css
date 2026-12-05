@@ -26,6 +26,10 @@ button { color: inherit; }
 .brand-mark svg { width: 100%; height: 100%; }
 .brand-period, .heading-period { color: #d58b62; }
 .topbar-note { color: #77847d; display: flex; gap: 9px; align-items: center; font-size: 12px; letter-spacing: .01em; }
+.topbar-actions { display: flex; align-items: center; gap: 14px; }
+.install-button { border: 1px solid #dae4d9; background: #eef3eb; color: #41624e; border-radius: 8px; padding: 9px 12px; cursor: pointer; font-size: 10px; font-weight: 700; }
+.install-button:hover { background: #e4eddf; }
+.install-button[hidden] { display: none; }
 .status-dot { background: #8eb99d; border-radius: 50%; width: 7px; height: 7px; box-shadow: 0 0 0 4px #e9f0e9; }
 main { padding: 31px 0 18px; }
 .intro-grid { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 18px; }
@@ -146,6 +150,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid rgba(73, 129, 88, .3)
   .app-shell { width: calc(100% - 28px); }
   .topbar { height: 67px; }
   .topbar-note { font-size: 10px; }
+  .topbar-actions { gap: 8px; }
+  .install-button { padding: 8px; font-size: 9px; }
   .brand { font-size: 19px; }
   main { padding-top: 19px; }
   .welcome-panel { min-height: 215px; padding: 24px 23px; }

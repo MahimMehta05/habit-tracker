@@ -7,6 +7,8 @@ const listElement = document.querySelector('#habit-list');
 const formElement = document.querySelector('#habit-form');
 const nameInput = document.querySelector('#habit-name');
 const addToggle = document.querySelector('#add-toggle');
+const installButton = document.querySelector('#install-button');
+let pendingInstallPrompt = null;
 
 function dateKey(date) {
   const year = date.getFullYear();
@@ -207,5 +209,30 @@ listElement.addEventListener('click', (event) => {
     render();
   }
 });
+
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault();
+  pendingInstallPrompt = event;
+  installButton.hidden = false;
+});
+
+installButton.addEventListener('click', async () => {
+  if (!pendingInstallPrompt) return;
+  pendingInstallPrompt.prompt();
+  await pendingInstallPrompt.userChoice;
+  pendingInstallPrompt = null;
+  installButton.hidden = true;
+});
+
+window.addEventListener('appinstalled', () => {
+  pendingInstallPrompt = null;
+  installButton.hidden = true;
+});
+
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+  });
+}
 
 render();
