@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f6f1">
+    <title>Daymark — your habit tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Daymark home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M16 3.5 27.5 10v12L16 28.5 4.5 22V10L16 3.5Z" stroke="currentColor" stroke-width="1.8"/><path d="m10.5 16.2 3.5 3.4 7.5-8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+          </span>
+          <span>daymark<span class="brand-period">.</span></span>
+        </a>
+        <div class="topbar-note"><span class="status-dot"></span> Your progress, at your pace</div>
+      </header>
+
+      <main id="top">
+        <section class="intro-grid" aria-label="Welcome and today's progress">
+          <div class="welcome-panel">
+            <p class="eyebrow">MAKE ROOM FOR PROGRESS</p>
+            <h1>Little by little,<br>you get there.</h1>
+            <p class="welcome-copy">A few small promises to yourself can add up to something wonderful.</p>
+            <div class="welcome-date"><span class="date-sun" aria-hidden="true">✳</span><span id="today-date">Today</span></div>
+            <span class="panel-decoration decoration-one" aria-hidden="true"></span>
+            <span class="panel-decoration decoration-two" aria-hidden="true"></span>
+          </div>
+
+          <aside class="progress-panel" aria-live="polite">
+            <div class="progress-heading">
+              <div><p class="eyebrow">A FRESH START</p><h2>Today's progress</h2></div>
+              <span class="progress-spark" aria-hidden="true">✦</span>
+            </div>
+            <div class="progress-ring-wrap">
+              <svg class="progress-ring" viewBox="0 0 112 112" aria-hidden="true">
+                <circle class="ring-track" cx="56" cy="56" r="45"></circle>
+                <circle class="ring-value" id="progress-arc" cx="56" cy="56" r="45"></circle>
+              </svg>
+              <div class="ring-label"><strong id="complete-count">0</strong><span>of <span id="total-count">0</span></span></div>
+            </div>
+            <p class="progress-caption" id="progress-caption">Your first check-in is waiting.</p>
+          </aside>
+        </section>
+
+        <section class="tracker-layout" aria-label="Habit tracker">
+          <div class="routine-column">
+            <div class="section-heading">
+              <div><p class="eyebrow">YOUR ROUTINE</p><h2>Today's habits<span class="heading-period">.</span></h2></div>
+              <button class="add-button" id="add-toggle" type="button" aria-expanded="false" aria-controls="habit-form"><span aria-hidden="true">＋</span> Add a habit</button>
+            </div>
+
+            <form class="habit-form" id="habit-form" hidden>
+              <label for="habit-name">What would you like to do?</label>
+              <div class="form-row">
+                <input id="habit-name" name="habit" type="text" maxlength="50" placeholder="e.g. Read for 15 minutes" autocomplete="off" required>
+                <button class="form-submit" type="submit">Add habit</button>
+                <button class="form-cancel" id="form-cancel" type="button" aria-label="Cancel">×</button>
+              </div>
+            </form>
+
+            <div class="habit-list" id="habit-list" aria-live="polite"></div>
+            <p class="privacy-note"><span aria-hidden="true">⌂</span> Your habits are saved on this device in this browser.</p>
+          </div>
+
+          <aside class="side-column">
+            <section class="week-card" aria-labelledby="week-title">
+              <div class="week-card-heading"><div><p class="eyebrow">STEADY STEPS</p><h2 id="week-title">This week</h2></div><span class="week-flower" aria-hidden="true">✿</span></div>
+              <div class="week-chart" id="week-chart" aria-label="Habit check-ins over the last seven days"></div>
+              <div class="week-summary"><strong id="week-total">0</strong><span>check-ins this week</span></div>
+            </section>
+
+            <section class="tip-card">
+              <span class="tip-icon" aria-hidden="true">✷</span>
+              <div><p class="eyebrow">A GENTLE REMINDER</p><h2>Keep it doable.</h2><p>Small habits are easier to repeat. Start with a version that fits your day.</p></div>
+              <span class="tip-line" aria-hidden="true"></span>
+            </section>
+          </aside>
+        </section>
+      </main>
+
+      <footer class="footer"><span>One day at a time.</span><span>Made for your own little wins <span class="footer-heart">♥</span></span></footer>
+    </div>
+  </body>
+</html>
