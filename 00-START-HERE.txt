@@ -1,0 +1,10 @@
+DAYMARK — START HERE
+
+To open the working app:
+1. Extract the ZIP file first.
+2. Open the extracted habit-tracker folder.
+3. Double-click "Open Daymark.html". It opens the live app in your browser, so you need an internet connection.
+
+The README.md file explains the project; it is not the app. If Windows opens README.md in VS Code, close it and double-click "Open Daymark.html" instead.
+
+To run the local project files, open index.html in Edge or Chrome. To install Daymark like an app, use the live website and choose the browser's Install option.

@@ -6,6 +6,8 @@
 
 [**Open the Daymark app**](https://mahimmehta05.github.io/habit-tracker/) · [**Download the project files (.zip)**](https://github.com/mahimmehta05/habit-tracker/archive/refs/heads/main.zip)
 
+**Downloaded the ZIP?** Extract it and double-click `Open Daymark.html` to launch the live app in your browser. The `README.md` file is project information; it does not run the app. Internet access is needed for the live version.
+
 ![Daymark sunrise logo](icons/daymark-192.png)
 
 ## What you can do
@@ -29,7 +31,7 @@ Open the live app in Microsoft Edge or Google Chrome. Select **Install app** if 
 
 ## Your data
 
-Daymark saves habits in the browser on the device where you use it. Each person has their own habit list; the app does not sync lists between people or devices. You can try the downloaded files by extracting the ZIP and opening `index.html`, but install Daymark from the live app link above.
+Daymark saves habits in the browser on the device where you use it. Each person has their own habit list; the app does not sync lists between people or devices. To try the local project files instead of the live app, open `index.html` in Edge or Chrome. Install Daymark from the live app link above.
 
 ## Built with
 
