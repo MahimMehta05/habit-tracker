@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daymark-shell-v1';
+const CACHE_NAME = 'daymark-shell-v3';
 const APP_FILES = [
   './',
   './index.html',

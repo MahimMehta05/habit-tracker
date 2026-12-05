@@ -1,19 +1,36 @@
-# Daymark — habit tracker
+# Daymark Habit Tracker
 
-Daymark is a simple habit tracker that helps you build routines one small step at a time. Add habits, check them off each day, track streaks, and see your weekly progress. Your data is saved in the browser on your device.
+**Build your routines one small step at a time.** Daymark is a simple, friendly habit tracker for setting daily goals, checking off completed habits, and seeing your progress grow over time.
 
-## Use it as a website
+### Try it
 
-Open `index.html` in a browser to try the tracker. You can add habits, mark them complete, and remove them. The tracker saves your progress in that browser.
+[**Open the Daymark app**](https://mahimmehta05.github.io/habit-tracker/) · [**Download the project files (.zip)**](https://github.com/mahimmehta05/habit-tracker/archive/refs/heads/main.zip)
 
-## Install it like an app
+![Daymark sunrise logo](icons/daymark-192.png)
 
-Daymark is an installable web app. To install it, it needs to be served from a secure website such as GitHub Pages; opening the file directly from File Explorer is only for trying the basic page.
+## What you can do
 
-1. Create a GitHub repository for the project.
-2. Upload all the files and the `icons` folder from this project into the repository. Keep the files together in the repository's top folder.
-3. In the repository, open **Settings → Pages**. Choose **Deploy from a branch**, select the `main` branch and `/ (root)`, then save.
-4. Wait for GitHub Pages to publish the site. Open the website link it provides in Microsoft Edge or Google Chrome.
-5. Select **Install app** in Daymark if the button appears. You can also use the browser's install option in its menu or address bar.
+- Add your own daily habits, such as reading, stretching, or taking a walk.
+- Check habits off when you complete them.
+- See your daily progress, current streaks, and weekly check-ins.
+- Use the app on a computer or phone in a web browser.
+- Install it from the live website as an app in supported browsers.
 
-After the first successful visit, the app can open in its own window and load its saved app files when you are offline. Habit data stays in the browser profile where you use it; it does not sync to other people's devices.
+## How to use Daymark
+
+1. Open the [live app](https://mahimmehta05.github.io/habit-tracker/).
+2. Select **Add a habit** and type something you want to do regularly.
+3. Check the box beside a habit when you finish it.
+4. Look at the progress ring and weekly chart to see your check-ins.
+
+## Install it on your computer
+
+Open the live app in Microsoft Edge or Google Chrome. Select **Install app** if Daymark shows that button. If it does not, open the browser menu and choose its install option (**Install this site as an app** in Edge, or **Install page as app** in Chrome). After you confirm, you can open Daymark from your computer's app list or Start menu.
+
+## Your data
+
+Daymark saves habits in the browser on the device where you use it. Each person has their own habit list; the app does not sync lists between people or devices. You can try the downloaded files by extracting the ZIP and opening `index.html`, but install Daymark from the live app link above.
+
+## Built with
+
+Daymark uses HTML, CSS, and JavaScript. It has a web app manifest and a service worker so supported browsers can install it and cache the app files for offline use after the first visit.
